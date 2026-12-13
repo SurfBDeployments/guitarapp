@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import JamMasterLogo from "../../imports/JamMasterLogo2.png";
+import JamMasterLogo from "../../imports/jammasterlogo2.png";
 interface Props {
   onSignIn: () => void;
   onSignUp: () => void;

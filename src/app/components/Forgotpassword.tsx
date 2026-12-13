@@ -1,5 +1,5 @@
 import { useState } from "react";
-import JamMasterLogo from "../../imports/JamMasterLogo2.png";
+import JamMasterLogo from "../../imports/jammasterlogo2.png";
 import { ShieldLock, ArrowLeft } from 'lucide-react';
 
 interface Props {

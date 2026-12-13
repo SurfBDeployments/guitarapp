@@ -1,6 +1,6 @@
 import landingbassImg from "../../imports/landingbass.png";
 
-import JamMasterLogo from "../../imports/JamMasterLogo2.png";
+import JamMasterLogo from "../../imports/jammasterlogo2.png";
 
 interface Props {
   onGetStarted: () => void;
