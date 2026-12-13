@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import Guitars from "../../imports/10guitarpdpherocropbw.png";
+import JamMasterLogo from "../../imports/jammasterlogo2.png";
 
 export type Screen = "instrument" | "tune" | "music" | "tools";
 
@@ -50,7 +51,7 @@ function ProfileOverlay({ onClose, onSignOut, onPrivacy, onTunerSettings }: Prof
                     <p
                         className="relative z-10 font-bold italic font-sans"
                         style={{
-                            fontSize: 26,
+                            fontSize: 30,
                             color: "#ffffff",
                             letterSpacing: "-0.02em",
                             marginBottom: "40px",
@@ -58,7 +59,7 @@ function ProfileOverlay({ onClose, onSignOut, onPrivacy, onTunerSettings }: Prof
                             marginRight: "auto",
                         }}
                     >
-                        JamMaster Tuning
+                        JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>
                     </p>
                 </div>
 
@@ -138,7 +139,7 @@ function ProfileOverlay({ onClose, onSignOut, onPrivacy, onTunerSettings }: Prof
 
                 <div className="mt-auto px-5 py-4 border-t border-border">
                     <p className="text-sm text-muted-foreground text-center font-mono">
-                        JamMaster Tuning
+                        JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>
                     </p>
                 </div>
             </div>
@@ -168,6 +169,8 @@ interface AppLayoutProps {
     onForgot: () => void;
     onBack?: () => void;
     canGoBack?: boolean;
+    showLogo?: boolean;
+    hideBottomNav?: boolean;
     onTunerSettings: () => void;
 }
 
@@ -180,6 +183,8 @@ export function AppLayout({
     onBack,
     onTunerSettings,
     canGoBack = true,
+    showLogo = false,
+    hideBottomNav = false
 }: AppLayoutProps) {
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -222,7 +227,15 @@ export function AppLayout({
             {/* Top Header Row with Back, Title, and Hamburger */}
             <header>
                 <div className="w-full flex justify-between items-center px-6 py-4 border-b border-black/10 bg-white/40 backdrop-blur-sm shrink-0">
-                    {canGoBack ? (
+                    {showLogo ? (
+                        <a href="/" aria-label="JamMaster Tuning home">
+                            <img
+                                src={JamMasterLogo}
+                                alt="JamMaster Tuning"
+                                className="w-[50px] h-[50px] object-contain"
+                            />
+                        </a>
+                    ) : canGoBack ? (
                         <button
                             onClick={handleBackClick}
                             className="text-sm font-medium text-gray-800 hover:text-black transition-colors"
@@ -232,19 +245,20 @@ export function AppLayout({
                     ) : (
                         <div className="w-12" />
                     )}
-
-                    <span className="font-sans font-bold text-2xl text-foreground tracking-wide">
-                        JamMaster Tuning
-                    </span>
+                    <a href="/" aria-label="JamMaster Tuning home">
+                        <span className="font-sans font-bold text-2xl text-foreground tracking-wide">
+                            JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>
+                        </span>
+                    </a>
 
                     <div className="flex items-center justify-between">
                         <button
                             type="button"
                             onClick={() => setMenuOpen(true)}
                             aria-label="Open menu"
-                            className="w-7 h-7 rounded border border-border flex items-center justify-center"
+                            className="w-7 h-7 flex items-center justify-center"
                         >
-                            <Menu size={16} className="text-foreground" />
+                            <Menu size={20} className="text-foreground" />
                         </button>
                     </div>
                 </div>
@@ -256,9 +270,11 @@ export function AppLayout({
             </main>
 
             {/* Bottom Nav Bar */}
-            <nav>
-                <BottomNav activeScreen={activeScreen} onSelect={onSelectScreen} />
-            </nav>
+            {!hideBottomNav && (
+                <nav>
+                    <BottomNav activeScreen={activeScreen} onSelect={onSelectScreen} />
+                </nav>
+            )}
         </div>
     );
 }

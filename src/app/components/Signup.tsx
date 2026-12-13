@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import JamMasterLogo from "../../imports/JamMasterLogo2.png";
 import {
   CitySelect,
   CountrySelect,
@@ -42,19 +42,28 @@ export function Signup({ onSignIn }: Props) {
   const [currentState, setCurrentState] = useState<State | null>(null);
   const [currentCity, setCurrentCity] = useState<City | null>(null);
 
+
   return (
     <div className="flex flex-col px-6" style={{ minHeight: "800px", paddingBottom: 40, paddingTop: 20 }}>
       {/* Heading */}
       <header>
-        <div className="text-center mt-8 mb-6">
-          <p className="text-sm font-semibold text-foreground mt-1" style={{ fontSize: "18px" }}>
-            JamMaster Tuning
+        <div className="text-center mt-8 mb-1" style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <img
+            src={JamMasterLogo}
+            alt="JamMaster Tuning"
+            className="w-[30px] h-[30px]"
+          />
+          <p className="text-sm font-bold text-foreground mt-1" style={{ fontSize: "18px" }}>
+            JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>
           </p>
-          <h1 className="font-bold text-foreground leading-tight" style={{ fontSize: 28, letterSpacing: "-0.02em" }}>
-            Let's Get Started
-          </h1>
+
 
         </div>
+        <h1 className="font-bold text-center text-foreground leading-tight" style={{ fontSize: 28, letterSpacing: "-0.02em" }}>
+          Let's Get Started
+        </h1>
       </header>
       {/* Form card */}
       <main>

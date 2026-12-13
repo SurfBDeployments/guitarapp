@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import JamMasterLogo from "../../imports/JamMasterLogo2.png";
 import { ShieldLock, ArrowLeft } from 'lucide-react';
 
 interface Props {
@@ -26,26 +26,12 @@ export function ForgotPassword({ onSignIn, onSignUp, onBack, canGoBack }: Props)
 
       {/* Heading */}
       <header>
-        <div className="w-full flex justify-between items-center px-6 py-4 border-b border-black/10 bg-white/40 backdrop-blur-sm shrink-0" >
-          {
-            canGoBack ? (
-              <button
-                onClick={handleBackClick}
-                className="items-center text-sm font-medium text-gray-800 hover:text-black transition-colors"
-              >
-                <ArrowLeft size={18} style={{ display: "inline" }} /> Back
-              </button>
-            ) : (
-              <div className="w-12" />
-            )
-          }
-        </div>
+
       </header>
       <main>
+
         <div className="mb-6 text-center">
-          <span className="flex justify-center font-sans font-bold text-2xl text-foreground tracking-wide">
-            JamMaster Tuning
-          </span>
+
           <ShieldLock style={{ height: "100px", width: "100px", marginTop: "20px", display: "inline", textAlign: "center" }} />
           <h1 className="font-bold text-foreground leading-tight" style={{ letterSpacing: "-0.02em" }}>
             Forgot Password? No worries!

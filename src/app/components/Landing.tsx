@@ -1,5 +1,6 @@
 import landingbassImg from "../../imports/landingbass.png";
 
+import JamMasterLogo from "../../imports/JamMasterLogo2.png";
 
 interface Props {
   onGetStarted: () => void;
@@ -14,14 +15,24 @@ export function Landing({ onGetStarted, onLogin, onPrivacy }: Props) {
       <main>
 
         {/* Title block */}
-        <div className="text-center mt-8 mb-6">
+        <div className="text-center mt-8 mb-1" style={{
+          display: 'flex', alignItems: 'center'
+        }}>
+          <img
+            src={JamMasterLogo}
+            alt="JamMaster Tuning"
+            className="w-[50px] h-[50px]"
+          />
           <h1 className="font-bold text-foreground leading-tight" style={{ fontSize: 28, letterSpacing: "-0.02em" }}>
-            JamMaster Tuning
+            JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>
           </h1>
-          <p className="text-foreground mt-1 font-semibold" style={{ fontSize: 18 }}>
-            Get Tuned, Jam Hard!
-          </p>
+
         </div>
+        <span className="text-foreground font-semibold text-center mb-6" style={{ fontSize: 18, textAlign: 'center', display: 'flow' }}>
+          Get Tuned, Jam Hard!
+        </span>
+
+
 
         {/* Guitar image */}
         <div

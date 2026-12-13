@@ -1,23 +1,20 @@
-import { BottomNav, Screen } from "./bottomnav";
-
-
-export function Privacy({ activeScreen, onSelectScreen }: { activeScreen: Screen; onSelectScreen: (id: Screen) => void }) {
+export function Privacy() {
 
   return (
     <>
       <div className="relative shadow-2xl flex flex-col w-full max-w-[800px] min-h-[640px]">
         <article className="p-6 md:p-10 overflow-y-auto space-y-6 text-gray-800">
           <div className="maincontent max-w-2xl mx-auto space-y-6">
-            <h1 className="max-w-m text-4xl font-semibold">Privacy Statement</h1>
+            <h1 className="max-w-m text-2xl font-semibold">Privacy Statement</h1>
 
-            <h3 className="max-w-m text-xl font-condensed-light leading-normal" style={{ marginBottom: '20px' }}>
-              At JamMasterTuning, your privacy is important to us. The purpose of this privacy
+            <h3 className="max-w-m text-l font-condensed-light leading-normal" style={{ marginBottom: '20px' }}>
+              At  JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>, your privacy is important to us. The purpose of this privacy
               statement is to let you know how we collect, use and disclose Personal Information, and
               to inform you of your rights with respect to such Personal Information. This Privacy
               Statement is effective as of the effective date of your subscription to the Services.
             </h3>
 
-            <h2>About JamMasterTuning</h2>
+            <h2>About  JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span></h2>
             <p>
               JamMasterTuning is a music‑focused application designed to help musicians tune their instruments, explore presets, and access practice tools. The app provides interactive tuning features, sound references, and simple utilities that support players of all skill levels. JamMasterTuning does not aggregate business data or connect to enterprise systems; instead, it focuses solely on delivering a smooth, helpful musical experience for its users.
             </p>
@@ -179,9 +176,6 @@ export function Privacy({ activeScreen, onSelectScreen }: { activeScreen: Screen
           </div>
         </article>
 
-        <nav>
-          <BottomNav onSelect={onSelectScreen} />
-        </nav>
       </div>
     </>
   );

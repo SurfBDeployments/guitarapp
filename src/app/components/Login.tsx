@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-
+import JamMasterLogo from "../../imports/JamMasterLogo2.png";
 interface Props {
   onSignIn: () => void;
   onSignUp: () => void;
@@ -22,14 +22,27 @@ export function Login({ onSignIn, onSignUp, onForgot }: Props) {
       </div>
 
       {/* Heading */}
-      <div className="text-center mt-8 mb-6">
+      <div className="text-center mt-8">
         <h1 className="font-bold text-foreground leading-tight" style={{ fontSize: 28, letterSpacing: "-0.02em" }}>
-          Welcome Back to < br />{"\n"}JamMaster Tuning
+          Welcome Back to < br />{"\n"}
         </h1>
+        <div className="text-center mb-1" style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <img
+            src={JamMasterLogo}
+            alt="JamMaster Tuning"
+            className="w-[50px] h-[50px]"
+          />
+
+          <h1 className="font-bold text-foreground leading-tight" style={{ fontSize: 28, letterSpacing: "-0.02em" }}>
+            JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>
+          </h1>
+        </div>
         <p className="text-sm font-semibold text-foreground mt-3" style={{ fontSize: "18px" }}>
           Getting you ready to Jam!
         </p>
-        <p className="text-sm text-foreground mt-1.5">
+        <p className="text-sm text-foreground mt-3">
           Continue with
         </p>
       </div>

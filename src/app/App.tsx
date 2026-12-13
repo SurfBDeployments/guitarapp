@@ -11,8 +11,6 @@ import { Signup } from "./components/Signup";
 import { ForgotPassword } from "./components/Forgotpassword";
 import { WireframeTunerSettings, Instrument as InstrumentType } from "./components/WireframeTunerSettings";
 import Privacy from "./components/Privacy";
-import { ArrowLeft } from "lucide-react";
-import { style } from "@mui/system";
 
 export type Flow = "landing" | "login" | "signup" | "app" | "privacy" | "forgot" | "tunings";
 
@@ -94,51 +92,43 @@ export default function App() {
           </AuthLayout>
         )}
 
+
         {flow === "forgot" && (
-          <AuthLayout>
+          <AppLayout
+            activeScreen={screen}
+            onSelectScreen={(nextScreen) => navigateTo("app", nextScreen)}
+            onBack={handleBack}
+            onForgot={() => navigateTo("forgot")}
+            canGoBack={false}
+            showLogo
+            hideBottomNav
+            onSignOut={() => setHistory([{ flow: "landing", screen: "instrument" }])}
+            onPrivacy={() => navigateTo("privacy")}
+            onTunerSettings={() => navigateTo("tunings")}
+          >
             <ForgotPassword
               onSignIn={() => navigateTo("login")}
               onSignUp={() => navigateTo("signup")}
               onBack={handleBack}
               canGoBack={history.length > 1}
             />
-          </AuthLayout>
+          </AppLayout>
         )}
 
         {flow === "privacy" && (
-          <AuthLayout>
-            <header>
-              <div className="w-full flex justify-between items-center px-6 py-4 border-b border-black/10 bg-white/40 backdrop-blur-sm">
-                <button
-                  onClick={handleBack}
-                  className="text-sm font-medium text-gray-800 hover:text-black transition-colors justify-content"
-                >
-                  <ArrowLeft size={18} style={{ display: "inline" }} /> Back
-                </button>
-                <div className="flex gap-4 items-center">
-                  <button
-                    onClick={() => navigateTo("login")}
-                    className="text-sm font-medium text-gray-800 hover:text-black transition-colors"
-                  >
-                    Log In
-                  </button>
-                  <button
-                    onClick={() => navigateTo("signup")}
-                    className="text-sm font-medium text-gray-800 hover:text-black transition-colors"
-                  >
-                    Sign Up
-                  </button>
-                </div>
-              </div>
-            </header>
-            <Privacy
-              activeScreen={screen}
-              onSelectScreen={(nextScreen) => {
-                // Switch flow to "app" and set the target screen
-                navigateTo("app", nextScreen);
-              }}
-            />
-          </AuthLayout>
+          <AppLayout
+            activeScreen={screen}
+            onSelectScreen={(nextScreen) => navigateTo("app", nextScreen)}
+            onBack={handleBack}
+            onForgot={() => navigateTo("forgot")}
+            canGoBack={false}
+            showLogo
+            onSignOut={() => setHistory([{ flow: "landing", screen: "instrument" }])}
+            onPrivacy={() => navigateTo("privacy")}
+            onTunerSettings={() => navigateTo("tunings")}
+          >
+            <Privacy />
+          </AppLayout>
         )}
 
         {/* Main App & Settings Screens */}
