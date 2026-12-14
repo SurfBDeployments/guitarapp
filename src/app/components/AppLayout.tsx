@@ -18,6 +18,7 @@ import {
 
 import Guitars from "../../imports/10guitarpdpherocropbw.png";
 import JamMasterLogo from "../../imports/jammasterlogo2.png";
+import JamMasterInvert from "../../imports/jammasterlogo2invert.png";
 
 export type Screen = "instrument" | "tune" | "music" | "tools";
 
@@ -48,19 +49,26 @@ function ProfileOverlay({ onClose, onSignOut, onPrivacy, onTunerSettings }: Prof
                         backgroundPosition: "center",
                     }}
                 >
-                    <p
-                        className="relative z-10 font-bold italic font-sans"
-                        style={{
-                            fontSize: 30,
+                    <div className="text-center mb-1" style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom: '40px', marginLeft: 'auto',
+                        marginRight: 'auto'
+                    }}>
+                        <img
+                            src={JamMasterInvert}
+                            alt="JamMaster Tuning"
+                            className="w-[42px] h-[50px]"
+                        />
+
+                        <h1 className="font-bold text-foreground leading-tight" style={{
+                            fontSize: 28,
                             color: "#ffffff",
-                            letterSpacing: "-0.02em",
-                            marginBottom: "40px",
-                            marginLeft: "auto",
-                            marginRight: "auto",
-                        }}
-                    >
-                        JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>
-                    </p>
+                            letterSpacing: "-0.02em"
+
+                        }}>
+                            JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>
+                        </h1>
+                    </div>
+
                 </div>
 
                 <div className="px-5 py-5 border-b border-border">
@@ -226,13 +234,13 @@ export function AppLayout({
 
             {/* Top Header Row with Back, Title, and Hamburger */}
             <header>
-                <div className="w-full flex justify-between items-center px-6 py-4 border-b border-black/10 bg-white/40 backdrop-blur-sm shrink-0">
+                <div className="w-full flex justify-between items-center px-4 py-4 border-b border-black/10 bg-white/40 backdrop-blur-sm shrink-0">
                     {showLogo ? (
                         <a href="/" aria-label="JamMaster Tuning home">
                             <img
                                 src={JamMasterLogo}
                                 alt="JamMaster Tuning"
-                                className="w-[50px] h-[50px] object-contain"
+                                className="w-[auto] h-[40px] object-contain"
                             />
                         </a>
                     ) : canGoBack ? (

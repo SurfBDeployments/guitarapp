@@ -21,7 +21,7 @@ export function Landing({ onGetStarted, onLogin, onPrivacy }: Props) {
           <img
             src={JamMasterLogo}
             alt="JamMaster Tuning"
-            className="w-[50px] h-[50px]"
+            className="w-[auto] h-[40px]"
           />
           <h1 className="font-bold text-foreground leading-tight" style={{ fontSize: 28, letterSpacing: "-0.02em" }}>
             JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>

@@ -53,7 +53,7 @@ export function Signup({ onSignIn }: Props) {
           <img
             src={JamMasterLogo}
             alt="JamMaster Tuning"
-            className="w-[30px] h-[30px]"
+            className="w-[auto] h-[30px]"
           />
           <p className="text-sm font-bold text-foreground mt-1" style={{ fontSize: "18px" }}>
             JamMaster<span style={{ fontWeight: 'normal', fontStyle: 'italic' }}>Tuning</span>

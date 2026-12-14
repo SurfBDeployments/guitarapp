@@ -1,5 +1,4 @@
 import { useState } from "react";
-import JamMasterLogo from "../../imports/jammasterlogo2.png";
 import { ShieldLock, ArrowLeft } from 'lucide-react';
 
 interface Props {
@@ -9,16 +8,10 @@ interface Props {
   canGoBack?: boolean;
 }
 
-export function ForgotPassword({ onSignIn, onSignUp, onBack, canGoBack }: Props) {
+export function ForgotPassword({ onSignIn, onSignUp, onBack }: Props) {
   const [email, setEmail] = useState("");
 
-  const handleBackClick = () => {
-    if (onBack) {
-      onBack();
-    } else {
-      window.history.back();
-    }
-  };
+
 
   return (
     <div className="flex flex-col w-full" style={{ minHeight: "100%", paddingBottom: 100 }}>
