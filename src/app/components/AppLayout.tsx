@@ -56,7 +56,7 @@ function ProfileOverlay({ onClose, onSignOut, onPrivacy, onTunerSettings }: Prof
                         <img
                             src={JamMasterInvert}
                             alt="JamMaster Tuning"
-                            className="w-[42px] h-[50px]"
+                            className="w-[auto] h-[40px]"
                         />
 
                         <h1 className="font-bold text-foreground leading-tight" style={{
